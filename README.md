@@ -1,6 +1,6 @@
 # The Simplest Equivalence of Indefinite Binary Quadratic Forms
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25678320](https://doi.org/10.5281/zenodo.25678320)
 
 [Read the paper (PDF)](paper/gauss.pdf) · [LaTeX source](paper/gauss.tex) · [Lean 4.33.1 sharpness proof](lean/GaussTwo.lean) · [Verification scripts](code/) · [Citation metadata](ZENODO_METADATA.json)
 
