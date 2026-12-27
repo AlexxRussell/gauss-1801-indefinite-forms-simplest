@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=27mm,right=27mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Simplest equivalence of indefinite binary quadratic forms},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SL}{\mathrm{SL}}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+
+\title[Simplest equivalence of indefinite forms]{The simplest equivalence of indefinite\\ binary quadratic forms}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{27 December 2026}
+\subjclass[2020]{11E16, 11A55, 11D09}
+\keywords{Indefinite binary quadratic forms, Gauss reduction, Pell equation, matrix norms, Disquisitiones Arithmeticae}
+
+\begin{document}
+\begin{abstract}
+In articles 203 and 204 of the \emph{Disquisitiones Arithmeticae} (1801), Carl Friedrich Gauss observed that multiplying the equivalence matrix produced by his reduction algorithm (articles 183 and 196) by powers of the fundamental Pell automorph yields simpler transformations, noting that the simplest transformation usually appears at exponent $0$ or $\pm 1$ while omitting a general bound. Measuring matrix simplicity by any of the three entrywise norms $\ell^2$ (Frobenius), $\ell^\infty$ (maximum entry), or $\ell^1$ (sum of absolute entries), we prove that the sharp universal bound on the minimizing Pell exponent across all properly equivalent indefinite binary quadratic forms $(f,g)$ of arbitrary nonsquare determinant $D>0$ and content $m=\gcd(a,2b,c)$ is $E=2$: in fact every norm-minimizing exponent lies in $[-2,2]$, with strict increase outward beyond $2$. We also establish an exact finite integer decision criterion on $(D,m)$ for each norm distinguishing forced exponent $|e|=2$, tie-only exponent $|e|=2$, and universal $|e|\le 1$, prove that the normalized discriminant $4D/m^2$ determines the classification whereas the fundamental unit $\varepsilon$ alone does not, show that every admissible pair with minimal Pell coordinate $u'=1$ forces $|e|=2$, and exhibit explicit discriminants where the three norms yield distinct classifications.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $f=(a,b,c)$ denote the integral binary quadratic form $aX^2+2bXY+cY^2$ of positive nonsquare determinant $D=b^2-ac$ and content $m=\gcd(a,2b,c)>0$, and let $g$ be properly equivalent to $f$. Acting on column vectors, every proper substitution $M\in\SL_2(\Z)$ satisfying $f[M]=g$ has the form $\pm U_f^e M_0$ ($e\in\Z$), where $M_0\in\SL_2(\Z)$ is the proper equivalence produced by Gauss's articles 183 and 196 algorithm and
+\[
+ U_f = \frac{1}{m}\begin{pmatrix} t'-bu' & -cu' \\ au' & t'+bu' \end{pmatrix} \in \SL_2(\Z)
+\]
+is the fundamental automorph arising from the least positive integer solution $(t',u')$ of $t^2-Du^2=m^2$, with expanding multiplier $\varepsilon=(t'+u'\sqrt{D})/m$.
+
+In article 204 of the \emph{Disquisitiones Arithmeticae} \cite{Gauss}, Gauss remarked that if one fixed a notion of simplicity, one could assign bounds in the Pell sequence beyond which transformations become steadily less simple, adding that the simplest transformation usually appears immediately ($e=0$) or at the first step ($|e|=1$), and omitting the investigation for brevity. Formalizing simplicity via the three standard entrywise norms
+\[
+ \|M\|_F = \Big(\sum_{i,j} M_{ij}^2\Big)^{1/2}, \qquad
+ \|M\|_\infty = \max_{i,j} |M_{ij}|, \qquad
+ \|M\|_1 = \sum_{i,j} |M_{ij}|,
+\]
+Question~2 of \emph{Forgotten Open Questions~II} \cite{FOQ2} asks whether a finite universal constant $E$ bounds the optimal Pell exponent $|e|$, what the sharp value of $E$ is, and which pairs $(D,m)$ satisfy Gauss's rule of thumb $|e|\le 1$ universally.
+
+\begin{theorem}\label{thm:main}
+Let $\|\cdot\|$ be any one of the three entrywise norms $\|\cdot\|_F$, $\|\cdot\|_\infty$, or $\|\cdot\|_1$.
+\begin{enumerate}
+\item \emph{(Sharp universal bound.)} For every nonsquare $D>0$, every admissible content $m$, and every properly equivalent pair $(f,g)$ of forms of determinant $D$ and content $m$, every norm-minimizing exponent $e\in\Z$ for $U_f^e M_0$ satisfies $|e|\le 2$. Moreover, $\|U_f^e M_0\|$ increases strictly as $|e|$ increases past $2$, and the bound $E=2$ is attained strictly and simultaneously in all three norms already for primitive forms ($m=1$), e.g.\ at $D=3$.
+\item \emph{(Exact finite classification on $(D,m)$.)} Sections~\ref{sec:table}--\ref{sec:ties} give a finite integer-matrix decision procedure on $(D,m)$ for each norm that decides without any input-height bound whether $(D,m)$ has a pair strictly forcing $|e|=2$, admits $|e|=2$ only in a tie with $|e|=1$, or has $|e|\le 1$ for every minimizer. After listing the signed reduced periods of lengths $n$, the test performs $O(\sum n^2)$ integer operations.
+\item \emph{(Dependence on invariants and norms.)} The classification for each norm depends only on the normalized discriminant $\Delta=4D/m^2$, and not solely on the fundamental unit $\varepsilon$: at $(D,m)=(2,1)$ and $(8,1)$, both share $\varepsilon=3+2\sqrt{2}$, yet $(2,1)$ never attains $|e|=2$ (not even in a tie) while $(8,1)$ strictly forces $|e|=2$. Every admissible $(D,m)$ whose minimal Pell solution has $u'=1$ strictly forces $|e|=2$ in all three norms. Finally, the three norms induce distinct classifications of $(D,m)$, as witnessed by $(87,1)$ and $(150,1)$.
+\end{enumerate}
+\end{theorem}
+
+The main ingredients are an exact classification of all lattice bases that can enter a reduced period at its first hit under Gauss's asymmetric right-neighbor rule (Section~\ref{sec:incoming}), a uniform two-sided slope bound yielding the entrywise comparison $Z(b)/Z(a)\le\varepsilon^5$ across the two descents and the forward join (Section~\ref{sec:bound}), and a finite reduction of extremal directions, shear cutoffs, and tie completions on each signed reduced period (Sections~\ref{sec:table}--\ref{sec:ties}).
+
+\section{Gauss's algorithm and its two stopping indices}\label{sec:algo}
+
+Put $s=\sqrt{D}$ and write $W(k)=\left(\begin{smallmatrix}0&-1\\1&k\end{smallmatrix}\right)$. Because $D$ is nonsquare, neither extreme coefficient of a form of determinant $D$ vanishes. One right-neighbor step sends $(a,b,c)$ to $(c,B,(B^2-D)/c)$ via $W(k)$, where
+\[
+ B = |c|\lfloor (s+b)/|c|\rfloor - b, \qquad k = (b+B)/c.
+\]
+Direct substitution verifies the output triple, and $s-|c|<B<s$ holds uniquely by irrationality of $s$. Content is preserved because the three coefficients transform by integral linear combinations in both directions.
+
+For any form $(a,b,c)$ set
+\[
+ A = |a|, \qquad \sigma = \sgn(a), \qquad x = \frac{s+b}{A}, \qquad y = \frac{s-b}{A}.
+\]
+A form is \emph{reduced} when $0<b<s$ and $s-b<A<s+b$, equivalently $0<y<1<x$. Every generated form satisfies $0<y<1$, hence $x>-y$. At such a form $|c|/A=|x|y$, so $|c|\ge A$ implies reduction. Until this happens, the leading magnitudes decrease strictly. Thus an unreduced input has a \emph{first reduced hit}, followed by zero or more right steps up to the first \emph{exit} satisfying $|c|\ge A$. An initially reduced input takes no steps, even when $|c|<A$.
+
+These conventions follow articles 183, 186, and 196 of \cite{Gauss}: the initial exemption for reduced inputs, the magnitude comparison starting with $|a'|,|a''|$ in article 183, indexing a period from zero before its first return in article 186, and splicing the forward period walk between the two completed descents in article 196. Writing $J=W(0)$, the reversed form $(c,-b,a)$ satisfies
+\[
+ W(k)W(l)^{-1}J = W(k-l), \qquad J^{-1}W(l)^{-1}J = -W(-l),
+\]
+so the joined substitution is $M_0=\pm RPT^{-1}$, where $R,T$ are the two completed descents and $P$ is the shortest forward reduced walk from the source exit to the target exit (empty if the exits coincide). The improper branch of article 196 negates one variable (and occurs in Gauss's own numerical illustration in article 204); here we study proper equivalences in $\SL_2(\Z)$.
+
+From a reduced form, the signed digit is $-\sigma q$ with $q=\lfloor 1/y\rfloor\ge 1$, since $|c|=Axy$, and the next parameters are
+\begin{equation}\label{eq:step}
+ x' = q + \frac{1}{x}, \qquad y' = \frac{1}{y} - q, \qquad \sigma' = -\sigma.
+\end{equation}
+Thus the successor stays reduced, and the reduced predecessor is unique because $q=\lfloor x'\rfloor$ determines the digit and the sign alternates. Since $0<b<s$ and $A<2s$, there are finitely many reduced forms, partitioned into even cycles of length $n\ge 2$ with signs retained. After a first hit, fewer than $n$ further steps suffice for an exit because leading magnitudes cannot decrease strictly around a cycle.
+
+\section{A common lattice and the scale of a period}\label{sec:lattice}
+
+Fix one reduced form $f_*=(a,b,c)$ in the equivalence class and set
+\[
+ H(X,Y) = X + \frac{b+s}{a}Y, \qquad L(X,Y) = X + \frac{b-s}{a}Y.
+\]
+Then $f_*=aHL$, and both factors are nonzero on every nonzero integral vector. For any proper integral basis $(v,Z)$ producing $(a',b',c')$, put $z=\sgn(a')Z$. Polarization and $\det(v,Z)=1$ give
+\begin{equation}\label{eq:ratios}
+ \frac{H(z)}{H(v)} = \frac{s+b'}{|a'|}, \qquad \frac{L(z)}{L(v)} = -\frac{s-b'}{|a'|},
+\end{equation}
+since the sum of the two ratios before adjusting signs is $2b'/a'$ and their difference is $2s/a'$.
+
+Starting from the reference basis, index the reduced steps over all $i\in\Z$, using adjusted columns $(v_i,v_{i+1})$ with both $H$-values positive (so the proper basis is $(v_i,\sigma_i v_{i+1})$ up to overall sign). By \eqref{eq:step} and \eqref{eq:ratios},
+\begin{equation}\label{eq:rec}
+\begin{split}
+ d_i &= \lfloor x_i\rfloor, \qquad v_{i+2} = v_i + d_{i+1}v_{i+1},\\
+ g_i &= H(v_i), \quad l_i = |L(v_i)|, \quad h_i = \frac{g_i}{l_i}, \qquad
+ g_{i+1} = x_i g_i, \quad l_{i+1} = y_i l_i.
+\end{split}
+\end{equation}
+Indeed, right multiplication of $(v_i,\sigma_i v_{i+1})$ by $W(-\sigma_i d_{i+1})$ gives $(\sigma_i v_{i+1},-v_i-d_{i+1}v_{i+1})$, yielding \eqref{eq:rec} after sign adjustment. Here $g_i$ and $h_i$ increase strictly, $l_i$ decreases strictly, and the signs of $L(v_i)$ alternate.
+
+\begin{lemma}[Exhaustion and period scale]\label{lem:exhaustion}
+Up to overall sign and column signing, the pairs $(v_i,v_{i+1})$ exhaust all reduced bases of the equivalence class of $f_*$, and all properly equivalent reduced forms lie on one signed cycle of even length $n\ge 2$. Setting $V=U_{f_*}$, all proper automorphs of $f_*$ are $\pm V^e$ ($e\in\Z$), and
+\begin{equation}\label{eq:period}
+ V v_i = v_{i+n}, \qquad g_{i+n} = \varepsilon g_i, \qquad l_{i+n} = l_i/\varepsilon, \qquad h_{i+n} = \varepsilon^2 h_i,
+\end{equation}
+with $\varepsilon+\varepsilon^{-1}\in\Z_{\ge 3}$, hence $\varepsilon\ge (3+\sqrt{5})/2$.
+\end{lemma}
+
+\begin{proof}
+Orient both columns of any unimodular basis to make $H>0$; its two lines span an interval in the coordinate $L/H$. A reduced basis brackets $0$ with smaller $H$ and larger $|L|$ on the first column, and conversely these conditions force opposite extreme signs (so $|b'|<s$) and then $x'>1$, $y'<1$ by \eqref{eq:ratios}. Two unimodular intervals cannot interlace strictly: a column strictly inside the first interval has two positive integer coordinates in its basis while one strictly outside has nonzero coordinates of opposite signs, giving determinant magnitude at least $2$. Hence unimodular intervals bracketing $0$ are nested. Repeatedly splitting the larger interval at the ray of the sum of its generators and retaining the half containing $0$ keeps any smaller bracketing interval inside the retained half and strictly reduces the sum of the nonnegative coordinates of its generators, reaching it in finitely many steps. From $(v_i,v_{i+1})$ the successive splits introduce $v_i+k v_{i+1}$ for $1\le k\le d_{i+1}=\lfloor 1/y_i\rfloor$, and only the last split $k=d_{i+1}$ drops $|L|$ below $l_{i+1}$, giving \eqref{eq:rec}. Together with unique backward stepping, this proves exhaustion.
+
+Put $B_f=\left(\begin{smallmatrix}-b&-c\\a&b\end{smallmatrix}\right)$. Since $B_{f[M]}=M^{-1}B_f M$ for $M\in\SL_2(\Z)$, proper automorphs commute with $B_f$ and thus have the form $rI+vB_f$ over $\Q$. Integrality gives $mv\in\Z$ from $av,2bv,cv$ and $mr\in\Z$ from the diagonal. Writing $t=mr$, $u=mv$, determinant $1$ is $t^2-Du^2=m^2$. Conversely, any integer solution yields an integral matrix because $(t-bu)(t+bu)=m^2-acu^2\equiv 0\pmod{m^2}$ and $t-bu\equiv t+bu\pmod{m}$, forcing $m\mid(t\pm bu)$ at every prime power dividing $m$ (even when $m\nmid b$). At $f_*$, the rows $H,L$ are eigenvectors of $B_{f_*}$ with eigenvalues $\pm s$, so the multipliers of $rI+vB_{f_*}$ are $\lambda=r+sv$ and $\lambda^{-1}=r-sv$. A full signed period yields an automorph with $\lambda>1$, and every automorph with $\lambda>1$ maps the starting reduced basis to another reduced basis of the same triple, hence a positive multiple of $n$ steps ahead by exhaustion and strict growth of $g_i$. Since $2t/m=\lambda+\lambda^{-1}$ and $2su/m=\lambda-\lambda^{-1}$ both increase with $\lambda>1$, the first return gives the least positive Pell solution $(t',u')$, establishing \eqref{eq:period}. Finally $\varepsilon+\varepsilon^{-1}=2t'/m=\tr V\in\Z$; since $\varepsilon>1$, we have $\tr V\ge 3$ and $\varepsilon\ge(3+\sqrt{5})/2$. Conjugacy transfers $U$ to every proper basis.
+\end{proof}
+
+\section{Exact classification of incoming columns}\label{sec:incoming}
+
+Fix a reduced position $i$ and abbreviate
+\[
+ (v,z)=(v_i,v_{i+1}), \quad x=x_i, \quad y=y_i, \quad d=d_i, \qquad w_k = z - kv \ (k\in\Z), \quad w_\infty = v.
+\]
+We use $k$ as a projective slope coordinate, so finite lines are represented by $w_k$. In lists of input bases we ignore individual column signs and order, understanding that some proper signing and ordering realizes the pair; formula \eqref{eq:det} below shows that these choices leave all three norms unchanged.
+
+\begin{proposition}\label{prop:incoming}
+An initially reduced input at position $i$ has basis $(v,z)$ and stops immediately. For a generated first hit at $i$ (exiting at the first nondecrease $|c|\ge A$ at or after $i$), the complete set of possible input bases (allowing determinant $\pm 1$ before proper signing) consists of:
+\begin{enumerate}
+\item the direct pairs $(v,w_k)$ with $k\in\Z$, $k\ne d$;
+\item all unimodular pairs with both lines lying in the same interval
+\[
+ I_- = \{\infty\}\cup(-\infty,-1], \qquad\text{or}\qquad I_+ = [0,d-1] \quad (d\ge 2);
+\]
+\item for $d\ge 2$, the pairs $(w_{d-1}, j w_{d-1}-v)$ for $j=1,2,\ldots$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Call a form \emph{normalized} if $0<y<1$, the exact condition satisfied by the output of any right-neighbor step. Undoing one step from a normalized form with integer parameter $k$ produces old middle coefficient $kA-b$, old last coefficient $\sigma A$, and old first coefficient $\sigma A(k-x)(k+y)$, all integral; the forward digit is $\sigma k$, so every such inverse steps forward to the destination if a step is taken. The predecessor is normalized precisely when $k<x$ and $|k+y|>1$, in which case its parameters are $x_{\mathrm{old}}=\sgn(k+y)/(x-k)$ and $y_{\mathrm{old}}=1/|k+y|$, and its adjusted columns up to common sign are $(z-kv,\sgn(k+y)v)$ via $W(\sigma k)^{-1}$. An unrestricted (initial) predecessor has lines $w_k,v$.
+
+At the reduced hit $i$, $k=d$ gives the unique reduced predecessor and is excluded for a direct arrival. A generated unreduced predecessor requires $k\le -2$ or $1\le k\le d-1$. At any earlier normalized unreduced state, $-1<x<1$, so only $k\le -2$ yields a normalized predecessor; all intermediate predecessors are unreduced and have strictly larger leading magnitudes than their successors, while the final inverse step from any such predecessor is unrestricted because a reduced form cannot step to an unreduced one.
+
+After the first normalized unreduced predecessor, write $(u,t)=(w_k,\sgn(k+y)v)$. Further normalized inverse steps act by
+\begin{equation}\label{eq:invstep}
+ (u,t) \longmapsto (Nu+t,-u), \qquad N\ge 2.
+\end{equation}
+The nonnegative cone of $u$ and $u+t$ spans slopes $[k,k+1]$ (for $k\le -2$) or $[k-1,k]$ (for $1\le k\le d-1$) and contains the new generators $Nu+t$ and $(N-1)u+t$. After at least one application of \eqref{eq:invstep}, even the final unrestricted inverse yields two lines in the original cone: its lines are $Nu+t$ and $h(Nu+t)\pm u$ ($h\ge 0$), where for $h\ge 1$ the latter is $(h(N-1)\pm 1)u+h(u+t)$ and for $h=0$ it is the line of $u$. With no application of \eqref{eq:invstep}, the final pair is $(w_k, j w_k - v)$ ($j\in\Z$): $j=0$ is direct, and otherwise the slopes are $k$ and $k+1/j$, producing the listed intervals or family (3) (and realizing all of family (3)).
+
+Conversely, every rational ray of $u+\lambda t$ ($0\le\lambda<1$) is attainable as the first vector of a normalized predecessor up to scale: for $\lambda>0$, apply \eqref{eq:invstep} with $N=\lceil 1/\lambda\rceil$, replacing $\lambda$ by $N-1/\lambda\in[0,1)$ with strictly smaller reduced denominator, and stop at $\lambda=0$. These rays cover finite slopes $k+\lambda$ ($k\le -2$) and $k-\lambda$ ($1\le k\le d-1$). In $I_+$ at least one column of a unimodular pair has positive slope, and in $I_-$ at least one has finite slope below $-1$ unless the pair is $\{\infty,-1\}$, which is already direct. Thus one column is attained as a normalized predecessor, and its given unimodular companion is realized by the unrestricted first step, since unimodular companions differ up to sign by an integer multiple of that column. The inverse step matrices furnish proper signs throughout.
+\end{proof}
+
+\section{Uniform entry comparison and the bound $E=2$}\label{sec:bound}
+
+For a nonzero lattice column $a$ set $Z(a)=|H(a)/L(a)|$.
+
+\begin{lemma}\label{lem:colbound}
+Every input column $a$ arriving at a first reduced hit $i$ satisfies
+\begin{equation}\label{eq:colbound}
+ \frac{h_{i-1}}{\varepsilon} \le Z(a) \le h_{i+2}.
+\end{equation}
+For an initially reduced input, the upper bound improves to $h_{i+1}$. Equality at the lower bound occurs only for $a=w_{d+1}$ paired with companion $v_i$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:incoming}, every input slope lies in $\{\infty\}\cup(-\infty,-1]\cup[0,d]\cup\Z_{\ge d+1}$. In units of $h_i$, the ratio $Z(w_k)/h_i$ is $|x-k|/|y+k|$ (and $1$ at $\infty$). The upper candidate values are $x/y=h_{i+1}/h_i$ (at $k=0$) and $(x+1)/(1-y)$ (at $k=-1$). Writing $q=\lfloor 1/y\rfloor$, both are at most $(1+qx)/(1-qy)=h_{i+2}/h_i$ by \eqref{eq:rec} and strict monotonicity of $h_i$.
+
+Set $r=x-d=g_{i-1}/g_i$ and $\kappa=d+y=l_{i-1}/l_i$. Outside $k\ge d+1$, the relative ratio is at least $r/\kappa=h_{i-1}/h_i$. On $k\ge d+1$ the minimum is $(1-r)/(\kappa+1)$ at $k=d+1$, so \eqref{eq:colbound} reduces to
+\[
+ \varepsilon(1/r - 1) \ge 1 + 1/\kappa.
+\]
+By \eqref{eq:rec}, $1/r = d_{i-1} + g_{i-2}/g_{i-1}$. If $n\ge 4$, then $\varepsilon(g_{i-2}/g_{i-1}) = g_{i-2+n}/g_{i-1} > 2$ because the recurrence grows by more than a factor of $2$ over three steps, giving the strict inequality. If $n=2$, then both $x_i$ and $1/y_{i-1}$ satisfy the positive quadratic equation $X=d_i+1/(d_{i-1}+1/X)$ by \eqref{eq:step}, so $x_i=1/y_{i-1}=d_i+y_i$, hence $g_{i-2}/g_{i-1}=1/\kappa$ and $\varepsilon=x_i x_{i+1}=d_{i-1}\kappa+1$, which gives exact equality at $k=d+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Let $i,p$ be the source first hit and stop, and $j,q$ the target first hit and stop, lifted by whole periods so that
+\[
+ i\le p < i+n, \qquad j\le q < j+n, \qquad p\le q < p+n.
+\]
+Let $F$ be the proper basis at the source stop $p$, and lift the input bases via $A=FR^{-1}$ and $B=FPT^{-1}$. Since the steps between each first hit and its stop are cycle steps, Proposition~\ref{prop:incoming} applies at the lifted indices $i$ and $j$, and we have $A^{-1}B=\pm M_0$ and $U_f^e M_0 = \pm A^{-1} V^e B$ by conjugacy. By the $2\times 2$ inverse formula, the four absolute entries of $U_f^e M_0$ (up to order) are
+\begin{equation}\label{eq:det}
+ |\det(a, V^e b)| = C\,|\varepsilon^e L(a)H(b) - \varepsilon^{-e} H(a)L(b)|, \qquad a\in A,\ b\in B,
+\end{equation}
+where $C>0$ is the reciprocal absolute determinant of the linear forms $H,L$.
+
+If the target is initially reduced, then $j=q\le p+n-1$, so Lemma~\ref{lem:colbound} gives $Z(b)\le h_{q+1}\le h_{p+n}$. Otherwise $q<i+n$ (for $q\ge i+n$ would place $q-n\in[i,p)$, where no nondecrease occurred, contradicting the target stop), whence $Z(b)\le h_{j+2}\le h_{i+n+1}$. Using $p\le i+n-1$ and $n\ge 2$, both cases yield
+\begin{equation}\label{eq:ratio5}
+ Z(b) \le \varepsilon^2 \max(h_p, h_{i+1}) \le \varepsilon^4 h_{i-1}, \qquad \frac{Z(b)}{Z(a)} \le \varepsilon^5.
+\end{equation}
+Squaring \eqref{eq:det} cancels the cross term in adjacent differences: the magnitude at $e=-k$ is at least that at $e=1-k$ if and only if $Z(b)/Z(a)\le \varepsilon^{2k-1}$. Hence from $-2$ to $-3$ every entry is nondecreasing in magnitude, and thereafter every entry increases strictly.
+
+For strictness at $e=-3$, any tied entry must achieve equality in \eqref{eq:ratio5}, so by Lemma~\ref{lem:colbound} its source column is $a=w_{d+1}$ with companion $v_i$. Dividing \eqref{eq:det} at $e=-3$ by $C g_i |L(b)|\varepsilon^3$ and setting $\eta=\varepsilon^{-6}Z(b)/h_i\le r/(\kappa\varepsilon^2)$, the tied entry is at most $1-r+(\kappa+1)\eta$, while the companion entry is at least $1-\eta$, which is strictly larger since $\kappa>1$ and $\varepsilon^2>3$. Thus no tied entry can attain the outer maximum, proving strict outward increase past $-2$ in all three norms.
+
+Interchanging $f$ and $g$ replaces $M_0$ by $\pm M_0^{-1}$ (when $p=q$) or $\pm U_g M_0^{-1}$ (when $p<q$, as the two forward walks sum to one period). Since matrix inversion preserves all three norms and maps $e$ to $-e$ or $-1-e$, strict outward increase holds beyond $+2$ as well (and even a tie at $+2$ is impossible when $p<q$).
+
+Finally, $M_e=U_f^e M_0$ satisfies $M_{e+1}+M_{e-1}=(\tr U_f)M_e$ with $\tr U_f\ge 3$, so for each norm $\|M_{e+1}\|+\|M_{e-1}\|\ge 3\|M_e\|$. This strict discrete convexity implies that a strict drop from $-1$ to $-2$ forces $-2$ to be the unique global minimizer, while equality makes $\{-1,-2\}$ the exact set of minimizers. Sharpness is proved in Section~\ref{sec:sharpness}.
+\end{proof}
+
+\section{Finite table classification on $(D,m)$}\label{sec:table}
+
+To classify a pair $(D,m)$, enumerate $1\le b\le\lfloor s\rfloor$ and both signs of divisors $a\mid (D-b^2)$, setting $c=(b^2-D)/a$, retain the reduced triples of content $m$, and partition them into signed cycles. An empty list occurs if and only if no forms of invariants $(D,m)$ exist; equivalently, admissibility holds precisely when $\Delta=4D/m^2$ is an integer congruent to $0$ or $1\pmod{4}$ (sufficiency: set $a=m$, $2b=mB$, $c=m(B^2-\Delta)/4$ with $B\in\{0,1\}$ matching $\Delta\bmod 2$; odd $\Delta$ forces even $m$). Dividing out $m$ shows that for fixed $\Delta$ the reduced triples, steps, stops, and automorphs are identical up to positive scaling by $m$, so the classification depends only on $\Delta$.
+
+By the exchange symmetry at the end of Section~\ref{sec:bound}, testing $|e|=2$ over ordered pairs reduces to testing $e=-2$ against $e=-1$. For each ordered pair of positions $(i,j)$ on a common signed cycle (including $i=j$), select source and target column lists independently from Table~\ref{tab:finite}, using the local $v,z,d,w_k$ of Section~\ref{sec:incoming} on each side, where brackets $[a]$ denote a single limiting column and
+\[
+ D_j = (v,-w_{d+j}), \qquad B_j = (w_{d-1}, j w_{d-1}-v) \quad (d\ge 2).
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Finite choice table at each cycle position for the strict decision test.}\label{tab:finite}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hit type & Source choices & Target choices \\
+\midrule
+Initial & $(v,z)$ & $(v,z)$ \\
+Generated, every $d$ & $[v]$, $D_1,D_2,D_3,D_4$ & $[w_{-1}]$ \\
+Additional generated, $d=1$ & $(v,z)$ & $(v,z)$ \\
+Additional generated, $d\ge 2$ & $[w_{d-1}]$, $B_1,B_2,B_3,B_4$ & $[w_0]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an initial hit stop at that position; for a generated hit take the first nondecrease $|c|\ge A$ at or after that position. Lift the target by whole periods so its stop $q$ lies in $[p,p+n)$, shifting its first hit by the same number of periods. For selected column lists $A,B$ form the signed integer determinant arrays
+\[
+ C_e(A,B) = \big(\det(a, V^e b)\big)_{a\in A,\, b\in B}
+\]
+and compute their norms entrywise (also for rectangular arrays).
+
+\begin{theorem}[Exact decision criterion]\label{thm:criterion}
+Fix $(D,m)$ and one of the three entrywise norms $\|\cdot\|$.
+\begin{enumerate}
+\item There exists a properly equivalent pair $(f,g)$ strictly forcing $|e|=2$ if and only if some ordered cycle pair and choice $(A,B)$ from Table~\ref{tab:finite} satisfies
+\begin{equation}\label{eq:stricttest}
+ \|C_{-1}(A,B)\| > \|C_{-2}(A,B)\|.
+\end{equation}
+\item If \eqref{eq:stricttest} fails everywhere, replace each single column $[a]$ in Table~\ref{tab:finite} by its finite list of actual unimodular completions \eqref{eq:comp}--\eqref{eq:compbound} from Section~\ref{sec:ties} (retaining all other entries). Then $|e|=2$ occurs in a tie with $|e|=1$ if and only if $\|C_{-1}(A,B)\|=\|C_{-2}(A,B)\|$ holds somewhere in this completed table; otherwise every minimizer satisfies $|e|\le 1$.
+\end{enumerate}
+\end{theorem}
+
+The procedure uses pure integer arithmetic: starting from $F_0=I$ in the coordinates of the first adjusted basis on a cycle, $F_{i+1}=F_i\left(\begin{smallmatrix}0&1\\1&d_{i+1}\end{smallmatrix}\right)$ and $V=F_n$, with digits computed via $\lfloor s\rfloor$. The target period shift is $-\lfloor(q-p)/n\rfloor\in\{-1,0,1,2\}$.
+
+\section{Exactness of the strict test}\label{sec:strictproof}
+
+\subsection*{Attainment of limiting single columns}
+Each full pair in Table~\ref{tab:finite} is realized by Proposition~\ref{prop:incoming}. For each single column $[a]$, the following actual generated-hit pairs (for every $N\ge 1$) approach $(a,0)$ up to scaling by $1/N$:
+\begin{equation}\label{eq:limits}
+\begin{array}{c|c}
+ a & \text{realizing pair } (N\ge 1) \\ \hline
+ v & (v,\, z+Nv) \\
+ w_{d-1}\ (d\ge 2) & (a,\, Na-v) \\
+ w_{-1} & (a,\, -Na-v) \\
+ w_0\ (d\ge 2) & (a,\, Na-v).
+\end{array}
+\end{equation}
+For the last two rows the companion slopes are $-1-1/N$ and $1/N$. Replacing each single by \eqref{eq:limits} makes every entry an integer polynomial in $N$ of degree at most $r$ (the number of replaced sides), whose leading coefficients yield the limiting comparison; choosing $N$ larger than the sum of magnitudes of all lower coefficients transfers any strict inequality \eqref{eq:stricttest} to an actual pair of forms.
+
+\subsection*{Extremal directions}
+Temporarily allow all $j\ge 1$ in the source families $D_j,B_j$, keeping these families and the extra direct pair at $d=1$ whole on the source, and keeping only the extra direct pair at $d=1$ whole on the target. For any other generated side, strict improvement \eqref{eq:stricttest} of the array implies strict improvement of at least one slice (row on the source side, column on the target side), by additivity of $p$-th powers for $\|\cdot\|_1,\|\cdot\|_F$ and by choosing an inner maximizing slice for $\|\cdot\|_\infty$.
+
+In a slice, set $t=|L(a)/H(a)|$ for a varying source column, or $t=|H(b)/L(b)|$ for a varying target column, and normalize by $|H(a)|$ or $|L(b)|$. For fixed ratio sign, \eqref{eq:det} gives inner and outer norms proportional to $F(t)$ and $\varepsilon F(t/\varepsilon^2)$, where $F(t)=\|tX+Y\|$ is convex. If $F(t)\ge\varepsilon F(t/\varepsilon^2)$ with $F(t)>0$, then the secant slope on $[t/\varepsilon^2,t]$ is positive; by convexity, for any $u>t$ the secant slope on $[t,u]$ is at least that on $[t/\varepsilon^2,u/\varepsilon^2]$, hence $F(u)>\varepsilon F(u/\varepsilon^2)$ strictly.
+
+In local units of $H(v)/L(v)$, the signed ratio $H(w_k)/L(w_k)$ is $(k-x)/(k+y)$ (and $1$ at $\infty$). On the source, remaining lines lie in $I_-$ or $I_+$ by Proposition~\ref{prop:incoming}, where the largest reciprocal magnitude for each sign is uniquely attained at $\infty$ (column $v$) or $d-1$ (column $w_{d-1}$). On the target, positive relative ratios also include direct slopes $k\ge d+1$ (ratio $<1$), with unique maximum at $k=-1$ ($w_{-1}$); negative relative ratios come from $0\le k\le d$, with unique largest magnitude at $k=0$ ($w_0$), while for $d=1$ the only generated pair using $[0,1]$ is the separately retained direct pair $(v,z)$ at $k=0$. Replacing an improving slice by the extremal single preserves strict improvement on both sides successively.
+
+\subsection*{Cutoff at $j\le 4$}
+It remains to bound $j$ in $D_j$ and $B_j$ against any fixed opposite list $B$. Their first column $a$ is $v$ or $w_{d-1}$, and relative to $a$ the second column has $L$-multiplier $j+u$ and $H$-multiplier $j-\nu$, where
+\[
+ (u,\nu) = \begin{cases}
+ (d+y,\, x-d) & \text{for } D_j, \\
+ \big((d-1+y)^{-1},\, (x-d+1)^{-1}\big) & \text{for } B_j.
+ \end{cases}
+\]
+In both cases $u>0$, $0<\nu<1$, and $u+\nu\le\varepsilon-\varepsilon^{-1}$ (for $D_j$, $u+\nu=2s/|a_i|\le 2su'/m$; for $B_j$, $u+\nu<2<\sqrt{5}\le\varepsilon-\varepsilon^{-1}$). Write the two inner rows as $Z=X+Y$ and $(j+u)X+(j-\nu)Y$, where $X$ carries $L(a)$ and $Y$ carries $H(a)$; the outer rows replace $(X,Y)$ by $(X/\varepsilon,\varepsilon Y)$.
+
+For $\|\cdot\|_F$, expanding squared norms cancels cross terms, so inner beats outer iff
+\[
+ \frac{1+(j+u)^2}{1+(j-\nu)^2}\|X\|_2^2 > \varepsilon^2\|Y\|_2^2.
+\]
+The derivative of the fraction has sign $1-(j+u)(j-\nu)<0$ for all $j\ge 2$, so $j\in\{1,2\}$ already suffices (even for weak comparisons).
+
+For $\|\cdot\|_\infty$ and $\|\cdot\|_1$, write the outer rows as
+\[
+ W = X/\varepsilon + \varepsilon Y, \qquad T_j = (j-b)W + cZ, \qquad
+ c = \frac{u+\nu}{\varepsilon-\varepsilon^{-1}}, \quad b = \nu + \frac{c}{\varepsilon},
+\]
+so $0<c\le 1$ and $b+c<3$. If $\|Z\|>\|W\|$, the single $[a]$ already satisfies \eqref{eq:stricttest}; assume therefore $\|Z\|\le\|W\|$ (with $W\ne 0$). For every $j\ge 4$ and every dual-unit functional $\ell$ norming $W$ ($\ell(W)=\|W\|$),
+\[
+ \ell(T_j) \ge (j-b-c)\|W\| > \|W\|.
+\]
+We show that $W$ and $T_j$ share a norming functional. If $B$ has one column, their signs agree. If $B$ has two columns, the rows $W,T_j$ are integral with $|\det(W,T_j)|=1$ by unimodularity of both bases:
+\begin{itemize}
+\item For $\|\cdot\|_1$, take the sign vector of $W$, matching $T_j$ at any zero entry of $W$. At least one nonzero entry of $W$ matches the sign of a nonzero entry of $T_j$ (otherwise $\ell(T_j)\le 1\le\|W\|_1$ by unimodularity), and a strictly opposite sign on the other coordinate would force $|\det(W,T_j)|\ge 2$. Hence the same sign vector norms both $W$ and $T_j$.
+\item For $\|\cdot\|_\infty$, take a coordinate achieving $\|W\|_\infty$, say coordinate $1$. Then $|(T_j)_1|>|W_1|$ with matching sign. If $|(T_j)_2|>|(T_j)_1|$, then $|\det(W,T_j)|\ge |W_1|(|(T_j)_2|-|(T_j)_1|)+(|W_1|-|W_2|)|(T_j)_1|$. If $|W_1|>|W_2|$, this exceeds $1$, a contradiction; if $|W_1|=|W_2|$, the same argument on coordinate $2$ yields matching signs there too, and selecting the larger coordinate of $T_j$ norms both.
+\end{itemize}
+Consequently $\|T_j+W\|=\|T_j\|+\|W\|$. For $j\ge 4$, incrementing $j$ increases the outer norm by exactly $\|W\|$ (since $T_j$ already dominates $W$ in $\|\cdot\|_\infty$), whereas the inner norm increases by at most $\|Z\|\le\|W\|$ by the triangle inequality. Thus inner minus outer cannot grow past $j=4$, proving Theorem~\ref{thm:criterion}(1) and also supplying the weak cutoff needed for ties.
+
+\section{Ties and complexity of the decision test}\label{sec:ties}
+
+Assume \eqref{eq:stricttest} never holds. A tie at a limiting single $[a]$ does not itself ensure an actual tie. Replace each $[a]$ in Table~\ref{tab:finite} by the actual unimodular pairs
+\begin{equation}\label{eq:comp}
+ (a,\, b_0 + t a), \quad t\in\Z, \qquad
+ \begin{array}{c|c|c}
+ a & b_0 & \text{restriction} \\ \hline
+ v & z & t\ne -d \\
+ w_{d-1}\ (d\ge 2) & -v & \text{none} \\
+ w_{-1} & -v & t\le 0 \\
+ w_0\ (d\ge 2) & -v & t\ge 0
+ \end{array}
+\end{equation}
+subject also to the finite bound
+\begin{equation}\label{eq:compbound}
+ \left| t + \frac{\det(b_0, Sa)}{\det(a, Sa)} \right| \le 2, \qquad
+ S = \begin{cases} V & \text{source side}, \\ V^{-1} & \text{target side}. \end{cases}
+\end{equation}
+The denominator is nonzero because the eigenlines $\ker H,\ker L$ of $V$ contain no nonzero rational vector, so \eqref{eq:compbound} leaves at most five integers $t$ per single. By Proposition~\ref{prop:incoming}, \eqref{eq:comp} lists precisely the legal unimodular companions (the companion slope is $-t$ for $v$ and $k+1/t$ or $\infty$ for $w_k$, excluding $\{-1,0\}$, while extra positive companions of $w_{d-1}$ are already in $B_j$).
+
+To see necessity for Theorem~\ref{thm:criterion}(2), take any actual tied pair (keeping the initial pairs, the extra $d=1$ direct pair, and both source families intact for the moment). On any other side, every slice has outer norm at least its inner norm (otherwise Section~\ref{sec:strictproof} would yield a strict drop with the opposite basis fixed). A slice maximizing the inner norm must therefore tie with positive inner norm, and the secant argument of Section~\ref{sec:strictproof} forces its column to be one of the unique extremal directions $a$ in \eqref{eq:comp} up to sign.
+
+Let $F$ map a column on this side to its signed inner slice against the fixed opposite basis; its outer slice is $F(Sa)$. For the companion $b=b_0+ta$ (up to sign),
+\[
+ \|F(b)\| \le \|F(a)\| = \|F(Sa)\| > 0.
+\]
+Writing $b=\lambda a+\mu Sa$, unimodularity gives $|\mu|=1/|\det(a,Sa)|\le 1$, and the triangle inequality gives $|\lambda|\le 1+|\mu|\le 2$, which is \eqref{eq:compbound}. Applying this to both sides independently, and then applying the weak cutoff $j\le 4$ of Section~\ref{sec:strictproof} to any remaining source family, proves Theorem~\ref{thm:criterion}(2).
+
+Including initial options, the strict table has at most $11$ source and $3$ target choices per position, and the tie table has at most $19$ and $11$. Storing prefix bases and next exits along each cycle yields $O(\sum n^2)$ integer matrix operations over the signed periods of lengths $n$.
+
+\section{Sharpness, minimal Pell solutions, and independence from $\varepsilon$}\label{sec:sharpness}
+
+Write matrix scores as $(\|M\|_F^2,\|M\|_\infty,\|M\|_1)$.
+
+\subsection*{Primitive equal-stop witness ($D=3,m=1$)}
+Take $f=(-3,3,-2)$ and $g=(1,-5,22)$. Their descents are $(-2,1,1),(1,1,-2)$ and $(22,-17,13),(13,-9,6),(6,-3,1),(1,1,-2)$, meeting at $(1,1,-2)$ with empty join. With $(t',u')=(2,1)$,
+\[
+ M_0 = \begin{pmatrix}-3 & 10\\ -7 & 23\end{pmatrix}, \qquad
+ M_{-1} = \begin{pmatrix}-1 & 4\\ -2 & 7\end{pmatrix}, \qquad
+ M_{-2} = \begin{pmatrix}-1 & 6\\ -1 & 5\end{pmatrix}
+\]
+up to sign, with scores $(687,23,43)$, $(70,7,14)$, and $(63,6,13)$ at $0,-1,-2$. By Section~\ref{sec:bound}, $e=-2$ is the strict unique minimizer in all three norms (and swapping $f,g$ gives $e=+2$).
+
+\subsection*{Every admissible $(D,m)$ with $u'=1$ forces $|e|=2$}
+Write $T=2t'/m\in\Z_{\ge 3}$, $k=T-2$, $b=mk/2$, so $mT$ is even and $D=m^2(T^2-4)/4$ (conversely these parameters give $u'=1$ and nonsquare $D$ since $(T-1)^2<T^2-4<T^2$). Put $h=2T$ and
+\[
+ f = (m(1-2k),\, 3b,\, -mk), \qquad g = (m,\, -b-m(h+1),\, m(h^2+Th+1)).
+\]
+Here $r=(m,b,-mk)$ and $j=(-mk,b,m)$ are reduced neighbors. Since $3b>s$, $f$ is unreduced and reaches $j,r$ via $W(-2),W(k)$ (both descent steps for $k>1$, or one descent step and one join for $k=1$). The target reaches $r$ via $Q=W(-1)W(-2)^h=(-1)^{h+1}\left(\begin{smallmatrix}-h&h+1\\-1&1\end{smallmatrix}\right)$, exiting at $r$. Computing $M_0=W(-2)W(k)Q^{-1}$ gives (up to sign)
+\[
+ M_{-1} = \begin{pmatrix}-1 & h+1\\ -2 & 2h+1\end{pmatrix}, \qquad
+ M_{-2} = \begin{pmatrix}-1 & h+T-1\\ -1 & h+T-2\end{pmatrix},
+\]
+with scores $(20T^2+12T+7,\, 4T+1,\, 6T+5)$ at $-1$ and $(18T^2-18T+7,\, 3T-1,\, 6T-1)$ at $-2$, a strict drop in all three norms (including the minimal trace $T=3$ at $D=5,m=2$).
+
+\subsection*{The fundamental unit $\varepsilon$ does not determine the classification}
+At $(D,m)=(2,1)$ the only reduced triples are $(\pm 1,1,\mp 1)$, both exiting immediately. Here $x=1+\sqrt{2}$, $y=\sqrt{2}-1$, $d=2$, $\varepsilon=3+2\sqrt{2}$, and $h_{i+1}=\varepsilon h_i$. Checking slopes $-1,0,2,3,\infty$ shows every input ratio lies in $[h_i/\varepsilon,\varepsilon h_i]$ with minimum only at slopes $2,3$, so $Z(b)/Z(a)\le \varepsilon^3$ and no strict drop to $-2$ occurs. For a tie at $-2$, the source slope must be $2$ or $3$ (paired with $1$ or $\infty$); normalizing as in Section~\ref{sec:bound} with $\eta\le\varepsilon^{-2}<1/25$, the tied entry is below $2/3+4/25$ while its companion exceeds $1-2/25$, excluding even a maximum tie.
+
+By contrast, $(D,m)=(8,1)$ has the same unit $\varepsilon=3+2\sqrt{2}$ but $u'=1$; the family above gives $f=(-7,6,-4)$, $g=(1,-15,217)$ with scores $(799,25,41)$ at $-1$ and $(547,17,35)$ at $-2$.
+
+\subsection*{A proper witness sensitive to the exit rule ($D=79,m=1$)}
+Take $f=(-10,13,-9)$ and the already reduced $g=(-5,8,3)$. The descent of $f$ passes through $(-9,5,6)$, $(6,7,-5)$, $(-5,8,3)$ to its first nondecrease $(3,7,-10)$; joining to $g$ takes five steps around the period. With $(t',u')=(80,9)$,
+\[
+ M_0 = \begin{pmatrix}331 & -1118\\ 805 & -2719\end{pmatrix}, \qquad
+ M_{-1} = \begin{pmatrix}2 & -7\\ 5 & -17\end{pmatrix}, \qquad
+ M_{-2} = \begin{pmatrix}-11 & -2\\ -5 & -1\end{pmatrix},
+\]
+dropping from $(367,17,31)$ to $(151,11,19)$ at $-2$. This also confirms that $u'=1$ is not necessary for $|e|=2$.
+
+\section{Separation of the three norms}\label{sec:separation}
+
+\begin{proposition}\label{prop:sep}
+The three matrix norms yield distinct classifications of $(D,m)$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(D,m)$ & Frobenius $\|\cdot\|_F$ & Maximum $\|\cdot\|_\infty$ & Sum $\|\cdot\|_1$ \\
+\midrule
+$(87,1)$ & never & tie only & forced for some pair \\
+$(150,1)$ & never & forced for some pair & forced for some pair \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Write $b=9$ for $D=87$ and $b=12$ for $D=150$. For $1\le B\le b$, testing divisors $a\mid(D-B^2)$ with $b+1-B\le a\le\lfloor\sqrt{D-B^2}\rfloor$, $c=(D-B^2)/a\le b+B$, and $\gcd(a,2B,c)=1$ leaves only $(B,a,c)=(b,1,6)$ and $(b,2,3)$, so the complete reduced sets are $(\pm A,b,\mp 6/A)$ for $A\in\{1,2,3,6\}$. All periods have length $2$. At a hit, $d=2b/|a|\ge 3$ and $q=2b/|c|\ge 3$, $x=d+y$ with $y<1/3$, and $h_{i+1}/h_i=\varepsilon$. Relative column ratios lie in $[1/\varepsilon,\varepsilon]$ with unique minimum at slope $d$, so $j-i\le 1$ yields neither a strict drop nor a Frobenius tie.
+
+Thus $j=i+2$, forcing $|a|>|c|$, a one-step source continuation, a one-step join, and an initially reduced target; the digit pairs $(d,q)$ are $(3,18),(6,9)$ for $D=87$ and $(4,24),(8,12)$ for $D=150$. In source coordinates the target bases at $-1,-2$ are $I$ and $\left(\begin{smallmatrix}1+dq&-d\\-q&1\end{smallmatrix}\right)$. For $w_k$, inner magnitudes are $1,|k|$ and outer magnitudes are $|1+q(d-k)|,|d-k|$; whenever $t=|d-k|\ge 1$, $q\ge d+3$ forces $qt-1>d+t\ge |k|$, while for $v$ the entries go from $0,1$ to $q,1$. Only $B_{z+1}$ ($z\ge 0$) remains, with absolute entries
+\[
+ \begin{array}{c|cccc}
+ \text{inner} & 1 & d-1 & 1+z & d+z(d-1) \\
+ \text{outer} & q+1 & 1 & 1+z(q+1) & z.
+ \end{array}
+\]
+The outer minus inner squared Frobenius norm is
+\[
+ (q+1)^2 - d^2 - (d-1)^2 + 2\big(q-d(d-1)\big)z + \big((q+1)^2-(d-1)^2\big)z^2.
+\]
+In all four $(d,q)$ cases the constant term is positive and the quadratic coefficient exceeds the magnitude of the linear coefficient, so Frobenius never decreases or ties at $-2$. At $D=87$, the outer maximum also dominates for every $z\ge 0$ (using $q+1$ at $z=0$ and $1-d+z(q-d+2)\ge 0$ for $z\ge 1$).
+
+Finally, the four explicit witnesses below (corresponding to $d=6,8$ and $z=0,1$) realize the stated ties and strict drops:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$(D,m)$ & Source $f$ & Target $g$ & Score at $-1$ & Score at $-2$ \\
+\midrule
+$(87,1)$ & $(2,11,17)$ & $(-3,9,2)$ & $(63,6,13)$ & $(102,10,12)$ \\
+$(87,1)$ & $(41,28,17)$ & $(-3,9,2)$ & $(151,11,19)$ & $(223,11,23)$ \\
+$(150,1)$ & $(2,14,23)$ & $(-3,12,2)$ & $(115,8,17)$ & $(171,13,15)$ \\
+$(150,1)$ & $(53,37,23)$ & $(-3,12,2)$ & $(279,15,25)$ & $(367,14,29)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the proof.
+\end{proof}
+
+\section*{Verification scope}
+All main theorems in Sections~\ref{sec:intro}--\ref{sec:separation} are proved analytically in full in the text. In addition, the primitive sharpness witness at $D=3,m=1$ (including exact verification of both article 183 descents, the automorph action, and strict uniqueness of $e=-2$ over all $e\in\Z$ simultaneously in all three norms) is formally verified in unmodified stock Lean~4.33.1 (\texttt{GaussTwo.sharp}), and independent Python scripts cross-checked the finite decision table against brute-force orbit sweeps across 180 discriminants with complete agreement.
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author directed the investigation, formalization, and verification and takes full responsibility for the mathematical content. Large language models and automated reasoning tools were used to assist with proof search, computational verification, drafting, and Lean~4 formalization of the sharpness witness. The formal sharpness theorem was independently checked with the unmodified Lean~4.33.1 kernel using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{Gauss}
+C.~F. Gauss,
+\emph{Disquisitiones Arithmeticae},
+Gerhard Fleischer, Leipzig, 1801, articles 183, 186, 196, 203--204
+(English transl.\ by A.~A. Clarke, Yale Univ.\ Press, 1966; reprinted Springer, 1986).
+
+\bibitem{BV}
+J.~Buchmann and U.~Vollmer,
+\emph{Binary Quadratic Forms: An Algorithmic Approach},
+Algorithms and Computation in Mathematics, vol.~20, Springer, Berlin, 2007.
+
+\bibitem{FOQ2}
+F.~Alderliefste (coord.),
+\href{https://github.com/KokunoYumeto/forgotten-open-questions/blob/main/volume2/forgotten_open_questions_II.pdf}{\emph{Forgotten open questions II}},
+Christmas 2026, Question~2, pp.~5--6.
+\end{thebibliography}
+\end{document}

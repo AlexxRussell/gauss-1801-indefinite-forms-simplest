@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "The simplest equivalence of indefinite binary quadratic forms",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-27",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "description": "Resolving the investigation omitted in articles 203-204 of Gauss's Disquisitiones Arithmeticae (1801) and Question 2 of Forgotten Open Questions II, we prove that for every nonsquare determinant D > 0, content m, and properly equivalent pair of indefinite binary quadratic forms, every minimizing Pell exponent e for U^e M_0 in the Frobenius, maximum-entry, or L1 entrywise norm satisfies |e| <= 2, with strict outward growth past 2 and sharpness already at D = 3, m = 1 (formally verified in stock Lean 4.33.1). We also establish an exact O(sum n^2) finite integer decision criterion on (D, m) including ties, prove dependence on 4D/m^2 rather than the fundamental unit alone, show every u' = 1 forces |e| = 2, and separate all three norms explicitly.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Carl Friedrich Gauss",
+      "Disquisitiones Arithmeticae",
+      "indefinite binary quadratic forms",
+      "Pell equation",
+      "Gauss reduction",
+      "matrix norms",
+      "Lean 4"
+    ],
+    "language": "eng",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/gauss-1801-indefinite-forms-simplest/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Archived snapshot of release v1.0.0 from https://github.com/AlexxRussell/gauss-1801-indefinite-forms-simplest."
+  }
+}
